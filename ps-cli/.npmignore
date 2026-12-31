@@ -1,0 +1,9 @@
+src/
+tsconfig.json
+*.log
+.env
+.env.local
+*.local
+.DS_Store
+node_modules/
+

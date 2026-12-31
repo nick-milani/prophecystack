@@ -1,0 +1,28 @@
+{
+  "name": "prophecystack",
+  "short_name": ">ps",
+  "description": "The Integration Fabric for Your Apps",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#030303",
+  "theme_color": "#00ff41",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}
+

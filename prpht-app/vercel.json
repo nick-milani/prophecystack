@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/rotate-templates",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/evaluate-reports",
+      "schedule": "30 * * * *"
+    }
+  ]
+}

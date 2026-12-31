@@ -1,0 +1,907 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 70;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		014C53222F1F4F5F00B94DDA /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 014C53212F1F4F5F00B94DDA /* WidgetKit.framework */; };
+		014C53242F1F4F5F00B94DDA /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 014C53232F1F4F5F00B94DDA /* SwiftUI.framework */; };
+		014C53352F1F4F6100B94DDA /* ProphecyWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 014C531F2F1F4F5F00B94DDA /* ProphecyWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		014C533E2F1F55A200B94DDA /* WidgetDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014C533D2F1F55A200B94DDA /* WidgetDataManager.swift */; };
+		E10000010000000000000001 /* PSAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000001 /* PSAppApp.swift */; };
+		E10000010000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000002 /* ContentView.swift */; };
+		E10000010000000000000003 /* PSColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000003 /* PSColors.swift */; };
+		E10000010000000000000004 /* PSTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000004 /* PSTypography.swift */; };
+		E10000010000000000000005 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000005 /* Models.swift */; };
+		E10000010000000000000006 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000006 /* MockData.swift */; };
+		E10000010000000000000007 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000007 /* HomeView.swift */; };
+		E10000010000000000000008 /* CreateProphecyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000008 /* CreateProphecyView.swift */; };
+		E10000010000000000000009 /* SmartPromptFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000009 /* SmartPromptFlowView.swift */; };
+		E10000010000000000000010 /* ProphecyDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000010 /* ProphecyDetailView.swift */; };
+		E10000010000000000000011 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000011 /* SettingsView.swift */; };
+		E10000010000000000000106 /* IntegrationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000106 /* IntegrationDetailView.swift */; };
+		E10000010000000000000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000012 /* Assets.xcassets */; };
+		E10000010000000000000013 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000013 /* AuthManager.swift */; };
+		E10000010000000000000014 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000014 /* KeychainHelper.swift */; };
+		E10000010000000000000015 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000015 /* APIClient.swift */; };
+		E10000010000000000000016 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000016 /* WelcomeView.swift */; };
+		E10000010000000000000017 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000017 /* LoginView.swift */; };
+		E10000010000000000000018 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000018 /* RegisterView.swift */; };
+		E10000010000000000000019 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000019 /* OnboardingView.swift */; };
+		E10000010000000000000020 /* ProphecyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000020 /* ProphecyManager.swift */; };
+		E10000010000000000000021 /* TemplateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000021 /* TemplateManager.swift */; };
+		E10000010000000000000022 /* NaturalLanguageFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000022 /* NaturalLanguageFlowView.swift */; };
+		E10000010000000000000023 /* OAuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000023 /* OAuthManager.swift */; };
+		E10000010000000000000105 /* EnvironmentManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000105 /* EnvironmentManager.swift */; };
+		E10000010000000000000024 /* PushNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000024 /* PushNotificationManager.swift */; };
+		E10000010000000000000025 /* ShareProphecyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000025 /* ShareProphecyView.swift */; };
+		E10000010000000000000026 /* SharedProphecyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000026 /* SharedProphecyView.swift */; };
+		E10000010000000000000027 /* DeepLinkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000027 /* DeepLinkManager.swift */; };
+		E10000010000000000000028 /* ShareActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000028 /* ShareActivationView.swift */; };
+		E10000010000000000000029 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000029 /* FeedbackView.swift */; };
+		E10000010000000000000030 /* CustomizeProphecyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000030 /* CustomizeProphecyView.swift */; };
+		E10000010000000000000031 /* PSTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000031 /* PSTextField.swift */; };
+		E10000010000000000000032 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000032 /* NotificationsView.swift */; };
+		E10000010000000000000033 /* StarRatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000033 /* StarRatingView.swift */; };
+		E10000010000000000000034 /* FollowingFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000034 /* FollowingFeedView.swift */; };
+		E10000010000000000000035 /* ConversationsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000035 /* ConversationsListView.swift */; };
+		E10000010000000000000036 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000036 /* ChatView.swift */; };
+		E10000010000000000000037 /* E2EEncryption.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000037 /* E2EEncryption.swift */; };
+		E10000010000000000000038 /* SocialTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000038 /* SocialTabView.swift */; };
+		E10000010000000000000039 /* UserProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000039 /* UserProfileView.swift */; };
+		E10000010000000000000040 /* FollowingFeedContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000040 /* FollowingFeedContentView.swift */; };
+		E10000010000000000000041 /* AcceptSharedProphecyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000041 /* AcceptSharedProphecyView.swift */; };
+		E10000010000000000000042 /* ProfilesSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000042 /* ProfilesSearchView.swift */; };
+		E10000010000000000000043 /* ShareableRunCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000043 /* ShareableRunCardView.swift */; };
+		E10000010000000000000044 /* AgentChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000044 /* AgentChatView.swift */; };
+		E10000010000000000000045 /* OutputMappingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000045 /* OutputMappingModels.swift */; };
+		E10000010000000000000046 /* StyleSelectorGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000046 /* StyleSelectorGrid.swift */; };
+		E10000010000000000000047 /* OutputStylePreviewCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000047 /* OutputStylePreviewCard.swift */; };
+		E10000010000000000000049 /* FieldPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000049 /* FieldPickerSheet.swift */; };
+		E10000010000000000000050 /* OutputStyleMapperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000050 /* OutputStyleMapperView.swift */; };
+		E10000010000000000000098 /* SetUsernameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000098 /* SetUsernameView.swift */; };
+		E10000010000000000000099 /* ChangeUsernameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000099 /* ChangeUsernameView.swift */; };
+		E10000010000000000000101 /* OutputStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000101 /* OutputStyleViews.swift */; };
+		E10000010000000000000102 /* SimpleMappingEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000102 /* SimpleMappingEditor.swift */; };
+		E10000010000000000000103 /* FieldResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000103 /* FieldResolver.swift */; };
+		E10000010000000000000104 /* AutoAssignMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000010000000000000104 /* AutoAssignMapping.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		014C53332F1F4F6100B94DDA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E80000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 014C531E2F1F4F5F00B94DDA;
+			remoteInfo = ProphecyWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		014C53362F1F4F6100B94DDA /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				014C53352F1F4F6100B94DDA /* ProphecyWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		014C531F2F1F4F5F00B94DDA /* ProphecyWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ProphecyWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		014C53212F1F4F5F00B94DDA /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		014C53232F1F4F5F00B94DDA /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		014C533B2F1F519E00B94DDA /* ProphecyWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ProphecyWidgetExtension.entitlements; sourceTree = "<group>"; };
+		014C533C2F1F51C800B94DDA /* PSApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PSApp.entitlements; path = PSApp/PSApp.entitlements; sourceTree = "<group>"; };
+		014C533D2F1F55A200B94DDA /* WidgetDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDataManager.swift; sourceTree = "<group>"; };
+		E20000010000000000000000 /* PSApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PSApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E20000010000000000000001 /* PSAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PSAppApp.swift; sourceTree = "<group>"; };
+		E20000010000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E20000010000000000000003 /* PSColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PSColors.swift; sourceTree = "<group>"; };
+		E20000010000000000000004 /* PSTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PSTypography.swift; sourceTree = "<group>"; };
+		E20000010000000000000005 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		E20000010000000000000006 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		E20000010000000000000007 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		E20000010000000000000008 /* CreateProphecyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateProphecyView.swift; sourceTree = "<group>"; };
+		E20000010000000000000009 /* SmartPromptFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartPromptFlowView.swift; sourceTree = "<group>"; };
+		E20000010000000000000010 /* ProphecyDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProphecyDetailView.swift; sourceTree = "<group>"; };
+		E20000010000000000000011 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E20000010000000000000106 /* IntegrationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationDetailView.swift; sourceTree = "<group>"; };
+		E20000010000000000000012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E20000010000000000000013 /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
+		E20000010000000000000014 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		E20000010000000000000015 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		E20000010000000000000016 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		E20000010000000000000017 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		E20000010000000000000018 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		E20000010000000000000019 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		E20000010000000000000020 /* ProphecyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProphecyManager.swift; sourceTree = "<group>"; };
+		E20000010000000000000021 /* TemplateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateManager.swift; sourceTree = "<group>"; };
+		E20000010000000000000022 /* NaturalLanguageFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaturalLanguageFlowView.swift; sourceTree = "<group>"; };
+		E20000010000000000000023 /* OAuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManager.swift; sourceTree = "<group>"; };
+		E20000010000000000000105 /* EnvironmentManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvironmentManager.swift; sourceTree = "<group>"; };
+		E20000010000000000000024 /* PushNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushNotificationManager.swift; sourceTree = "<group>"; };
+		E20000010000000000000025 /* ShareProphecyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareProphecyView.swift; sourceTree = "<group>"; };
+		E20000010000000000000026 /* SharedProphecyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedProphecyView.swift; sourceTree = "<group>"; };
+		E20000010000000000000027 /* DeepLinkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkManager.swift; sourceTree = "<group>"; };
+		E20000010000000000000028 /* ShareActivationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareActivationView.swift; sourceTree = "<group>"; };
+		E20000010000000000000029 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
+		E20000010000000000000030 /* CustomizeProphecyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomizeProphecyView.swift; sourceTree = "<group>"; };
+		E20000010000000000000031 /* PSTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PSTextField.swift; sourceTree = "<group>"; };
+		E20000010000000000000032 /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
+		E20000010000000000000033 /* StarRatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarRatingView.swift; sourceTree = "<group>"; };
+		E20000010000000000000034 /* FollowingFeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowingFeedView.swift; sourceTree = "<group>"; };
+		E20000010000000000000035 /* ConversationsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationsListView.swift; sourceTree = "<group>"; };
+		E20000010000000000000036 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		E20000010000000000000037 /* E2EEncryption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2EEncryption.swift; sourceTree = "<group>"; };
+		E20000010000000000000038 /* SocialTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialTabView.swift; sourceTree = "<group>"; };
+		E20000010000000000000039 /* UserProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileView.swift; sourceTree = "<group>"; };
+		E20000010000000000000040 /* FollowingFeedContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowingFeedContentView.swift; sourceTree = "<group>"; };
+		E20000010000000000000041 /* AcceptSharedProphecyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcceptSharedProphecyView.swift; sourceTree = "<group>"; };
+		E20000010000000000000042 /* ProfilesSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesSearchView.swift; sourceTree = "<group>"; };
+		E20000010000000000000043 /* ShareableRunCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareableRunCardView.swift; sourceTree = "<group>"; };
+		E20000010000000000000044 /* AgentChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentChatView.swift; sourceTree = "<group>"; };
+		E20000010000000000000045 /* OutputMappingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputMappingModels.swift; sourceTree = "<group>"; };
+		E20000010000000000000046 /* StyleSelectorGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleSelectorGrid.swift; sourceTree = "<group>"; };
+		E20000010000000000000047 /* OutputStylePreviewCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputStylePreviewCard.swift; sourceTree = "<group>"; };
+		E20000010000000000000049 /* FieldPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldPickerSheet.swift; sourceTree = "<group>"; };
+		E20000010000000000000050 /* OutputStyleMapperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputStyleMapperView.swift; sourceTree = "<group>"; };
+		E20000010000000000000098 /* SetUsernameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetUsernameView.swift; sourceTree = "<group>"; };
+		E20000010000000000000099 /* ChangeUsernameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeUsernameView.swift; sourceTree = "<group>"; };
+		E20000010000000000000101 /* OutputStyleViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputStyleViews.swift; sourceTree = "<group>"; };
+		E20000010000000000000102 /* SimpleMappingEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleMappingEditor.swift; sourceTree = "<group>"; };
+		E20000010000000000000103 /* FieldResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldResolver.swift; sourceTree = "<group>"; };
+		E20000010000000000000104 /* AutoAssignMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoAssignMapping.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		014C53392F1F4F6100B94DDA /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 014C531E2F1F4F5F00B94DDA /* ProphecyWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		014C53252F1F4F5F00B94DDA /* ProphecyWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (014C53392F1F4F6100B94DDA /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = ProphecyWidget; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		014C531C2F1F4F5F00B94DDA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				014C53242F1F4F5F00B94DDA /* SwiftUI.framework in Frameworks */,
+				014C53222F1F4F5F00B94DDA /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E30000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		014C53202F1F4F5F00B94DDA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				014C53212F1F4F5F00B94DDA /* WidgetKit.framework */,
+				014C53232F1F4F5F00B94DDA /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				014C533C2F1F51C800B94DDA /* PSApp.entitlements */,
+				014C533B2F1F519E00B94DDA /* ProphecyWidgetExtension.entitlements */,
+				E40000010000000000000001 /* PSApp/Sources */,
+				014C53252F1F4F5F00B94DDA /* ProphecyWidget */,
+				014C53202F1F4F5F00B94DDA /* Frameworks */,
+				E40000010000000000000099 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E40000010000000000000001 /* PSApp/Sources */ = {
+			isa = PBXGroup;
+			children = (
+				E40000010000000000000002 /* App */,
+				E40000010000000000000003 /* Core */,
+				E40000010000000000000006 /* Features */,
+				E20000010000000000000012 /* Assets.xcassets */,
+			);
+			path = PSApp/Sources;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000001 /* PSAppApp.swift */,
+				E20000010000000000000002 /* ContentView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000003 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				E40000010000000000000004 /* Theme */,
+				E40000010000000000000005 /* Models */,
+				E40000010000000000000011 /* Auth */,
+				E40000010000000000000100 /* Crypto */,
+				E40000010000000000000017 /* Components */,
+				E40000010000000000000012 /* Network */,
+				E40000010000000000000014 /* Data */,
+				E40000010000000000000015 /* Push */,
+				E20000010000000000000027 /* DeepLinkManager.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000004 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000003 /* PSColors.swift */,
+				E20000010000000000000004 /* PSTypography.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000005 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000005 /* Models.swift */,
+				E20000010000000000000006 /* MockData.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000006 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				E40000010000000000000013 /* Auth */,
+				E40000010000000000000007 /* Home */,
+				E40000010000000000000008 /* Create */,
+				E40000010000000000000009 /* ProphecyDetail */,
+				E40000010000000000000010 /* Settings */,
+				E40000010000000000000016 /* Share */,
+				E40000010000000000000098 /* Notifications */,
+				E40000010000000000000101 /* Social */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000007 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000007 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000008 /* Create */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000008 /* CreateProphecyView.swift */,
+				E20000010000000000000009 /* SmartPromptFlowView.swift */,
+				E20000010000000000000022 /* NaturalLanguageFlowView.swift */,
+				E20000010000000000000044 /* AgentChatView.swift */,
+				E40000010000000000000102 /* OutputMapping */,
+			);
+			path = Create;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000009 /* ProphecyDetail */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000010 /* ProphecyDetailView.swift */,
+				E20000010000000000000101 /* OutputStyleViews.swift */,
+				E20000010000000000000030 /* CustomizeProphecyView.swift */,
+			);
+			path = ProphecyDetail;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000010 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000011 /* SettingsView.swift */,
+				E20000010000000000000099 /* ChangeUsernameView.swift */,
+				E20000010000000000000106 /* IntegrationDetailView.swift */,
+				E20000010000000000000029 /* FeedbackView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000011 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000013 /* AuthManager.swift */,
+				E20000010000000000000014 /* KeychainHelper.swift */,
+				E20000010000000000000023 /* OAuthManager.swift */,
+				E20000010000000000000105 /* EnvironmentManager.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000012 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000015 /* APIClient.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000013 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000016 /* WelcomeView.swift */,
+				E20000010000000000000017 /* LoginView.swift */,
+				E20000010000000000000018 /* RegisterView.swift */,
+				E20000010000000000000098 /* SetUsernameView.swift */,
+				E20000010000000000000019 /* OnboardingView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000014 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				014C533D2F1F55A200B94DDA /* WidgetDataManager.swift */,
+				E20000010000000000000020 /* ProphecyManager.swift */,
+				E20000010000000000000021 /* TemplateManager.swift */,
+				E20000010000000000000103 /* FieldResolver.swift */,
+				E20000010000000000000104 /* AutoAssignMapping.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000015 /* Push */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000024 /* PushNotificationManager.swift */,
+			);
+			path = Push;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000016 /* Share */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000025 /* ShareProphecyView.swift */,
+				E20000010000000000000026 /* SharedProphecyView.swift */,
+				E20000010000000000000028 /* ShareActivationView.swift */,
+				E20000010000000000000043 /* ShareableRunCardView.swift */,
+			);
+			path = Share;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000017 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000031 /* PSTextField.swift */,
+				E20000010000000000000033 /* StarRatingView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000098 /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000032 /* NotificationsView.swift */,
+			);
+			path = Notifications;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000099 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000000 /* PSApp.app */,
+				014C531F2F1F4F5F00B94DDA /* ProphecyWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000100 /* Crypto */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000037 /* E2EEncryption.swift */,
+			);
+			path = Crypto;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000101 /* Social */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000034 /* FollowingFeedView.swift */,
+				E20000010000000000000035 /* ConversationsListView.swift */,
+				E20000010000000000000036 /* ChatView.swift */,
+				E20000010000000000000038 /* SocialTabView.swift */,
+				E20000010000000000000039 /* UserProfileView.swift */,
+				E20000010000000000000040 /* FollowingFeedContentView.swift */,
+				E20000010000000000000041 /* AcceptSharedProphecyView.swift */,
+				E20000010000000000000042 /* ProfilesSearchView.swift */,
+			);
+			path = Social;
+			sourceTree = "<group>";
+		};
+		E40000010000000000000102 /* OutputMapping */ = {
+			isa = PBXGroup;
+			children = (
+				E20000010000000000000045 /* OutputMappingModels.swift */,
+				E20000010000000000000046 /* StyleSelectorGrid.swift */,
+				E20000010000000000000047 /* OutputStylePreviewCard.swift */,
+				E20000010000000000000049 /* FieldPickerSheet.swift */,
+				E20000010000000000000050 /* OutputStyleMapperView.swift */,
+				E20000010000000000000102 /* SimpleMappingEditor.swift */,
+			);
+			path = OutputMapping;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		014C531E2F1F4F5F00B94DDA /* ProphecyWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 014C533A2F1F4F6100B94DDA /* Build configuration list for PBXNativeTarget "ProphecyWidgetExtension" */;
+			buildPhases = (
+				014C531B2F1F4F5F00B94DDA /* Sources */,
+				014C531C2F1F4F5F00B94DDA /* Frameworks */,
+				014C531D2F1F4F5F00B94DDA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				014C53252F1F4F5F00B94DDA /* ProphecyWidget */,
+			);
+			name = ProphecyWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = ProphecyWidgetExtension;
+			productReference = 014C531F2F1F4F5F00B94DDA /* ProphecyWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E50000010000000000000001 /* PSApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E70000010000000000000001 /* Build configuration list for PBXNativeTarget "PSApp" */;
+			buildPhases = (
+				E60000010000000000000001 /* Sources */,
+				E30000010000000000000001 /* Frameworks */,
+				E60000010000000000000002 /* Resources */,
+				014C53362F1F4F6100B94DDA /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				014C53342F1F4F6100B94DDA /* PBXTargetDependency */,
+			);
+			name = PSApp;
+			productName = PSApp;
+			productReference = E20000010000000000000000 /* PSApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E80000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					014C531E2F1F4F5F00B94DDA = {
+						CreatedOnToolsVersion = 26.1;
+					};
+					E50000010000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = E70000010000000000000002 /* Build configuration list for PBXProject "PSApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E40000010000000000000000;
+			productRefGroup = E40000010000000000000099 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E50000010000000000000001 /* PSApp */,
+				014C531E2F1F4F5F00B94DDA /* ProphecyWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		014C531D2F1F4F5F00B94DDA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E60000010000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000010000000000000012 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		014C531B2F1F4F5F00B94DDA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E60000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000010000000000000001 /* PSAppApp.swift in Sources */,
+				E10000010000000000000002 /* ContentView.swift in Sources */,
+				E10000010000000000000003 /* PSColors.swift in Sources */,
+				E10000010000000000000004 /* PSTypography.swift in Sources */,
+				E10000010000000000000005 /* Models.swift in Sources */,
+				E10000010000000000000006 /* MockData.swift in Sources */,
+				E10000010000000000000007 /* HomeView.swift in Sources */,
+				014C533E2F1F55A200B94DDA /* WidgetDataManager.swift in Sources */,
+				E10000010000000000000008 /* CreateProphecyView.swift in Sources */,
+				E10000010000000000000009 /* SmartPromptFlowView.swift in Sources */,
+				E10000010000000000000022 /* NaturalLanguageFlowView.swift in Sources */,
+				E10000010000000000000010 /* ProphecyDetailView.swift in Sources */,
+				E10000010000000000000101 /* OutputStyleViews.swift in Sources */,
+				E10000010000000000000030 /* CustomizeProphecyView.swift in Sources */,
+				E10000010000000000000011 /* SettingsView.swift in Sources */,
+				E10000010000000000000099 /* ChangeUsernameView.swift in Sources */,
+				E10000010000000000000106 /* IntegrationDetailView.swift in Sources */,
+				E10000010000000000000013 /* AuthManager.swift in Sources */,
+				E10000010000000000000014 /* KeychainHelper.swift in Sources */,
+				E10000010000000000000015 /* APIClient.swift in Sources */,
+				E10000010000000000000016 /* WelcomeView.swift in Sources */,
+				E10000010000000000000017 /* LoginView.swift in Sources */,
+				E10000010000000000000018 /* RegisterView.swift in Sources */,
+				E10000010000000000000098 /* SetUsernameView.swift in Sources */,
+				E10000010000000000000019 /* OnboardingView.swift in Sources */,
+				E10000010000000000000020 /* ProphecyManager.swift in Sources */,
+				E10000010000000000000021 /* TemplateManager.swift in Sources */,
+				E10000010000000000000103 /* FieldResolver.swift in Sources */,
+				E10000010000000000000104 /* AutoAssignMapping.swift in Sources */,
+				E10000010000000000000023 /* OAuthManager.swift in Sources */,
+				E10000010000000000000105 /* EnvironmentManager.swift in Sources */,
+				E10000010000000000000024 /* PushNotificationManager.swift in Sources */,
+				E10000010000000000000025 /* ShareProphecyView.swift in Sources */,
+				E10000010000000000000026 /* SharedProphecyView.swift in Sources */,
+				E10000010000000000000027 /* DeepLinkManager.swift in Sources */,
+				E10000010000000000000028 /* ShareActivationView.swift in Sources */,
+				E10000010000000000000043 /* ShareableRunCardView.swift in Sources */,
+				E10000010000000000000029 /* FeedbackView.swift in Sources */,
+				E10000010000000000000031 /* PSTextField.swift in Sources */,
+				E10000010000000000000032 /* NotificationsView.swift in Sources */,
+				E10000010000000000000033 /* StarRatingView.swift in Sources */,
+				E10000010000000000000034 /* FollowingFeedView.swift in Sources */,
+				E10000010000000000000035 /* ConversationsListView.swift in Sources */,
+				E10000010000000000000036 /* ChatView.swift in Sources */,
+				E10000010000000000000037 /* E2EEncryption.swift in Sources */,
+				E10000010000000000000038 /* SocialTabView.swift in Sources */,
+				E10000010000000000000039 /* UserProfileView.swift in Sources */,
+				E10000010000000000000040 /* FollowingFeedContentView.swift in Sources */,
+				E10000010000000000000041 /* AcceptSharedProphecyView.swift in Sources */,
+				E10000010000000000000042 /* ProfilesSearchView.swift in Sources */,
+				E10000010000000000000044 /* AgentChatView.swift in Sources */,
+				E10000010000000000000045 /* OutputMappingModels.swift in Sources */,
+				E10000010000000000000046 /* StyleSelectorGrid.swift in Sources */,
+				E10000010000000000000047 /* OutputStylePreviewCard.swift in Sources */,
+				E10000010000000000000049 /* FieldPickerSheet.swift in Sources */,
+				E10000010000000000000050 /* OutputStyleMapperView.swift in Sources */,
+				E10000010000000000000102 /* SimpleMappingEditor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		014C53342F1F4F6100B94DDA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 014C531E2F1F4F5F00B94DDA /* ProphecyWidgetExtension */;
+			targetProxy = 014C53332F1F4F6100B94DDA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		014C53372F1F4F6100B94DDA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ProphecyWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ProphecyWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ProphecyWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.prophecystack.PSApp.ProphecyWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		014C53382F1F4F6100B94DDA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ProphecyWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ProphecyWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ProphecyWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.prophecystack.PSApp.ProphecyWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E90000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E90000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E90000010000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
+				CODE_SIGN_ENTITLEMENTS = PSApp/PSApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PSApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.prophecystack.PSApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E90000010000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
+				CODE_SIGN_ENTITLEMENTS = PSApp/PSApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PSApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.prophecystack.PSApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		014C533A2F1F4F6100B94DDA /* Build configuration list for PBXNativeTarget "ProphecyWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				014C53372F1F4F6100B94DDA /* Debug */,
+				014C53382F1F4F6100B94DDA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E70000010000000000000001 /* Build configuration list for PBXNativeTarget "PSApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E90000010000000000000003 /* Debug */,
+				E90000010000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E70000010000000000000002 /* Build configuration list for PBXProject "PSApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E90000010000000000000001 /* Debug */,
+				E90000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E80000010000000000000001 /* Project object */;
+}

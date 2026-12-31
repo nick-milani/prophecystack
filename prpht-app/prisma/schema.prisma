@@ -1,0 +1,1197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AgentPersona {
+  id              String           @id @default(dbgenerated("gen_random_uuid()"))
+  key             String           @unique
+  displayName     String           @map("display_name")
+  description     String?
+  avatarStyle     String?          @map("avatar_style")
+  systemPromptRef String?          @map("system_prompt_ref")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  conversations   AIConversation[]
+
+  @@map("agent_personas")
+}
+
+model AIConversation {
+  id                       String                    @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId              String                    @map("workspace_id")
+  userId                   String?                   @map("user_id")
+  agentPersonaId           String                    @map("agent_persona_id")
+  contextType              String                    @map("context_type")
+  contextRef               String?                   @map("context_ref")
+  initiatedBy              String                    @default("user") @map("initiated_by")
+  title                    String?
+  status                   String                    @default("active")
+  createdAt                DateTime                  @default(now()) @map("created_at")
+  updatedAt                DateTime                  @updatedAt @map("updated_at")
+  agentPersona             AgentPersona              @relation(fields: [agentPersonaId], references: [id])
+  user                     User?                     @relation(fields: [userId], references: [id])
+  workspace                Workspace                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  messages                 AIMessage[]
+  integrationSetupSessions IntegrationSetupSession[]
+
+  @@map("ai_conversations")
+}
+
+model AIMessage {
+  id             String         @id @default(dbgenerated("gen_random_uuid()"))
+  conversationId String         @map("conversation_id")
+  role           String
+  content        String
+  toolCalls      Json?          @map("tool_calls")
+  toolOutputs    Json?          @map("tool_outputs")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@map("ai_messages")
+}
+
+model DestinationResource {
+  id                   String             @id @default(dbgenerated("gen_random_uuid()"))
+  integrationAccountId String             @map("integration_account_id")
+  environmentId        String             @map("environment_id")
+  workspaceId          String             @map("workspace_id")
+  type                 String
+  externalResourceId   String             @map("external_resource_id")
+  name                 String
+  metadata             Json?
+  isActive             Boolean            @default(true) @map("is_active")
+  createdAt            DateTime           @default(now()) @map("created_at")
+  environment          Environment        @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  integrationAccount   IntegrationAccount @relation(fields: [integrationAccountId], references: [id], onDelete: Cascade)
+  workspace            Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("destination_resources")
+}
+
+model Environment {
+  id                         String                      @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId                String                      @map("workspace_id")
+  name                       String
+  slug                       String
+  description                String?
+  sortOrder                  Int                         @map("sort_order")
+  isProduction               Boolean                     @default(false) @map("is_production")
+  metadata                   Json?
+  variables                  Json                        @default("{}")
+  secrets                    Json                        @default("{}")
+  settings                   Json                        @default("{}")
+  createdAt                  DateTime                    @default(now()) @map("created_at")
+  updatedAt                  DateTime                    @updatedAt @map("updated_at")
+  destinationResources       DestinationResource[]
+  workspace                  Workspace                   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  integrationCredentials     IntegrationCredential[]
+  integrationSetupSessions   IntegrationSetupSession[]
+  pollingCursors             PollingCursor[]
+  prophecyRuns               ProphecyRun[]
+  prophecyTriggers           ProphecyTrigger[]
+  prophecyVersionDeployments ProphecyVersionDeployment[]
+
+  @@unique([workspaceId, slug], map: "environments_workspace_id_slug_key")
+  @@map("environments")
+}
+
+model ExternalEvent {
+  id                   String             @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId          String             @map("workspace_id")
+  integrationAccountId String             @map("integration_account_id")
+  provider             String
+  providerEventId      String             @unique @map("provider_event_id")
+  eventType            String             @map("event_type")
+  payload              Json
+  receivedAt           DateTime           @default(now()) @map("received_at")
+  processedAt          DateTime?          @map("processed_at")
+  processingStatus     String             @default("pending") @map("processing_status")
+  errorMessage         String?            @map("error_message")
+  integrationAccount   IntegrationAccount @relation(fields: [integrationAccountId], references: [id], onDelete: Cascade)
+  workspace            Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("external_events")
+}
+
+// Global integration provider registry - NOT workspace-specific
+// Contains OAuth configs, capabilities, icons, etc.
+// Can be extended by agent when new integrations are needed
+// IMPORTANT: Only consider a provider "reliable" if verifiedAt is set (meaning at least
+// one prophecy has successfully executed using this integration)
+model IntegrationProvider {
+  id          String  @id @default(dbgenerated("gen_random_uuid()"))
+  slug        String  @unique // e.g. "gmail", "slack", "google-sheets"
+  name        String // e.g. "Gmail", "Slack"
+  description String?
+  icon        String? // emoji
+  sfSymbol    String? @map("sf_symbol") // iOS SF Symbol name
+  category    String  @default("other") // email, calendar, storage, messaging, crm, etc.
+
+  // Connection config
+  connectionMethod String @map("connection_method") // oauth, api_key, webhook
+  oauthConfig      Json?  @map("oauth_config") // { authEndpoint, tokenEndpoint, scopes, etc. }
+  apiKeyFields     Json?  @map("api_key_fields") // fields to collect for API key auth
+  testConfig       Json?  @map("test_config") // { endpoint, method, authHeader, etc. } for testing
+
+  // Capabilities and data types this provider can handle
+  capabilities String[] @default([]) // ["send_email", "read_contacts", "sync_calendar"]
+  dataTypes    String[] @default([]) @map("data_types") // ["contacts", "birthdays", "emails", "calendar_events"]
+
+  // Status
+  isActive          Boolean @default(true) @map("is_active")
+  requiresAppReview Boolean @default(false) @map("requires_app_review") // e.g. Facebook
+
+  // Verification - set after first successful prophecy execution
+  // Agent should ONLY suggest providers where verifiedAt IS NOT NULL
+  verifiedAt          DateTime? @map("verified_at") // First successful run timestamp
+  totalSuccessfulRuns Int       @default(0) @map("total_successful_runs") // Confidence indicator
+  lastSuccessfulRunAt DateTime? @map("last_successful_run_at") // Recent activity indicator
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  createdBy String?  @map("created_by") // "system", "agent", or user ID
+
+  // Relation to workspace instances
+  accounts IntegrationAccount[]
+
+  @@map("integration_providers")
+}
+
+model IntegrationAccount {
+  id                   String                    @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId          String                    @map("workspace_id")
+  providerId           String?                   @map("provider_id") // FK to IntegrationProvider
+  provider             String // Keep for backwards compat, will be slug
+  displayName          String                    @map("display_name")
+  description          String?
+  connectionMethod     String                    @map("connection_method")
+  oauthMetadata        Json?                     @map("oauth_metadata") // Override or custom config
+  isActive             Boolean                   @default(true) @map("is_active")
+  sortOrder            Int                       @default(0) @map("sort_order")
+  createdAt            DateTime                  @default(now()) @map("created_at")
+  destinationResources DestinationResource[]
+  externalEvents       ExternalEvent[]
+  workspace            Workspace                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  credentials          IntegrationCredential[]
+  setupSessions        IntegrationSetupSession[]
+  pollingCursors       PollingCursor[]
+  integrationProvider  IntegrationProvider?      @relation(fields: [providerId], references: [id])
+
+  @@map("integration_accounts")
+}
+
+model IntegrationCredential {
+  id                   String             @id @default(dbgenerated("gen_random_uuid()"))
+  integrationAccountId String             @map("integration_account_id")
+  environmentId        String             @map("environment_id")
+  workspaceId          String             @map("workspace_id")
+  externalAccountId    String?            @map("external_account_id")
+  credentialsRef       String?            @map("credentials_ref")
+  connectionMethod     String             @map("connection_method")
+  oauthRefreshTokenRef String?            @map("oauth_refresh_token_ref")
+  status               String             @default("active")
+  lastTestResult       String?            @map("last_test_result")
+  lastTestError        String?            @map("last_test_error")
+  permissions          Json?
+  createdAt            DateTime           @default(now()) @map("created_at")
+  expiresAt            DateTime?          @map("expires_at")
+  lastVerifiedAt       DateTime?          @map("last_verified_at")
+  environment          Environment        @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  integrationAccount   IntegrationAccount @relation(fields: [integrationAccountId], references: [id], onDelete: Cascade)
+  workspace            Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([integrationAccountId, environmentId], map: "integration_credentials_integration_account_id_environment__key")
+  @@map("integration_credentials")
+}
+
+model IntegrationSetupSession {
+  id                   String              @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId          String              @map("workspace_id")
+  integrationAccountId String?             @map("integration_account_id")
+  environmentId        String              @map("environment_id")
+  provider             String
+  status               String              @default("in_progress")
+  connectionMethod     String              @map("connection_method")
+  stepData             Json?               @map("step_data")
+  aiConversationId     String?             @map("ai_conversation_id")
+  createdByUserId      String              @map("created_by_user_id")
+  createdAt            DateTime            @default(now()) @map("created_at")
+  completedAt          DateTime?           @map("completed_at")
+  expiresAt            DateTime?           @map("expires_at")
+  conversation         AIConversation?     @relation(fields: [aiConversationId], references: [id])
+  createdBy            User                @relation(fields: [createdByUserId], references: [id], onDelete: Cascade)
+  environment          Environment         @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  integrationAccount   IntegrationAccount? @relation(fields: [integrationAccountId], references: [id])
+  workspace            Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("integration_setup_sessions")
+}
+
+model Notification {
+  id        String   @id @default(dbgenerated("gen_random_uuid()"))
+  userId    String   @map("user_id")
+  type      String   @default("info") // info, success, error, warning
+  title     String
+  message   String
+  data      Json? // deep link data (prophecyId, runId)
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model OnboardingSession {
+  id             String    @id @default(dbgenerated("gen_random_uuid()"))
+  userId         String    @map("user_id")
+  status         String    @default("in_progress")
+  currentStep    Int       @default(0) @map("current_step")
+  completedSteps Json?     @map("completed_steps")
+  stateSnapshot  Json?     @map("state_snapshot")
+  isReplay       Boolean   @default(false) @map("is_replay")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  completedAt    DateTime? @map("completed_at")
+  expiresAt      DateTime? @map("expires_at")
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("onboarding_sessions")
+}
+
+model OrgMembership {
+  id             String       @id @default(dbgenerated("gen_random_uuid()"))
+  organizationId String       @map("organization_id")
+  userId         String       @map("user_id")
+  role           String
+  createdAt      DateTime     @default(now()) @map("created_at")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId], map: "org_memberships_organization_id_user_id_key")
+  @@map("org_memberships")
+}
+
+model Organization {
+  id              String          @id @default(dbgenerated("gen_random_uuid()"))
+  name            String
+  slug            String          @unique
+  billingEmail    String?         @map("billing_email")
+  billingPlan     String?         @map("billing_plan")
+  ssoEnabled      Boolean         @default(false) @map("sso_enabled")
+  ssoProvider     String?         @map("sso_provider")
+  ssoMetadata     Json?           @map("sso_metadata")
+  verifiedDomains String[]        @default([]) @map("verified_domains")
+  isActive        Boolean         @default(true) @map("is_active")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+  memberships     OrgMembership[]
+  workspaces      Workspace[]
+
+  @@map("organizations")
+}
+
+model PollingCursor {
+  id                   String             @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId          String             @map("workspace_id")
+  integrationAccountId String             @map("integration_account_id")
+  environmentId        String             @map("environment_id")
+  resource             String
+  cursorValue          String             @map("cursor_value")
+  cursorType           String             @map("cursor_type")
+  metadata             Json?
+  lastPolledAt         DateTime           @map("last_polled_at")
+  lastSuccessAt        DateTime?          @map("last_success_at")
+  lastErrorAt          DateTime?          @map("last_error_at")
+  lastError            String?            @map("last_error")
+  pollCount            Int                @default(0) @map("poll_count")
+  itemsProcessed       Int                @default(0) @map("items_processed")
+  createdAt            DateTime           @default(now()) @map("created_at")
+  updatedAt            DateTime           @updatedAt @map("updated_at")
+  environment          Environment        @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  integrationAccount   IntegrationAccount @relation(fields: [integrationAccountId], references: [id], onDelete: Cascade)
+  workspace            Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([integrationAccountId, environmentId, resource], map: "polling_cursors_integration_account_id_environment_id_resou_key")
+  @@index([workspaceId, resource], map: "polling_cursors_workspace_id_resource_idx")
+  @@map("polling_cursors")
+}
+
+model Prophecy {
+  id                        String    @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId               String    @map("workspace_id")
+  prophecyTypeId            String?   @map("prophecy_type_id")
+  sourceIntegrationId       String?   @map("source_integration_id")
+  primaryDestinationId      String?   @map("primary_destination_id")
+  notificationDestinationId String?   @map("notification_destination_id")
+  name                      String
+  description               String?
+  settings                  Json?
+  status                    String    @default("draft")
+  createdByUserId           String    @map("created_by_user_id")
+  currentVersion            String?   @map("current_version")
+  createdAt                 DateTime  @default(now()) @map("created_at")
+  updatedAt                 DateTime  @updatedAt @map("updated_at")
+  deletedAt                 DateTime? @map("deleted_at")
+
+  // Visibility and sharing controls
+  visibility    String  @default("private") // hidden, private, unlisted, shareable, public
+  isReshareable Boolean @default(true) @map("is_reshareable")
+
+  // Mobile output style (how to render results on mobile)
+  // Options: text, carousel, list, cards, stats, summary
+  outputStyle String? @map("output_style")
+
+  // Output field mapping (WYSIWYG mapping of fields to output style slots)
+  // JSON structure: { version, style, slots: { headline, preview, items, stats, etc }, availableFields }
+  outputMappingJson Json? @map("output_mapping")
+
+  // Output schema declaration (v2 - declared at creation time)
+  // JSON structure: { version: 1, fields: [{ key, type, description, itemSchema?, optional? }] }
+  outputSchemaJson Json? @map("output_schema")
+
+  // Relations
+  createdBy    User                        @relation(fields: [createdByUserId], references: [id])
+  prophecyType ProphecyType?               @relation(fields: [prophecyTypeId], references: [id])
+  workspace    Workspace                   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  edits        ProphecyEdit[]
+  events       ProphecyEvent[]
+  runs         ProphecyRun[]
+  triggers     ProphecyTrigger[]
+  deployments  ProphecyVersionDeployment[]
+  versions     ProphecyVersion[]
+  steps        ProphecyStep[]
+  shares       ProphecyShare[]
+
+  @@index([workspaceId, deletedAt], map: "prophecies_workspace_id_deleted_at_idx")
+  @@index([visibility, deletedAt]) // For public prophecy discovery
+  @@map("prophecies")
+}
+
+model ProphecyApiKey {
+  id              String    @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId     String    @map("workspace_id")
+  createdByUserId String?   @map("created_by_user_id")
+  name            String
+  keyHash         String    @unique @map("key_hash")
+  keyPrefix       String    @map("key_prefix")
+  permissions     String[]
+  rateLimit       Int?      @map("rate_limit")
+  expiresAt       DateTime? @map("expires_at")
+  lastUsedAt      DateTime? @map("last_used_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdBy       User?     @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@map("prophecy_api_keys")
+}
+
+model ProphecyEdit {
+  id                String           @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyId        String           @map("prophecy_id")
+  prophecyVersionId String?          @map("prophecy_version_id")
+  workflowSnapshot  Json             @map("workflow_snapshot")
+  createdByUserId   String           @map("created_by_user_id")
+  createdAt         DateTime         @default(now()) @map("created_at")
+  createdBy         User             @relation(fields: [createdByUserId], references: [id])
+  prophecy          Prophecy         @relation(fields: [prophecyId], references: [id], onDelete: Cascade)
+  version           ProphecyVersion? @relation(fields: [prophecyVersionId], references: [id])
+
+  @@map("prophecy_edits")
+}
+
+model ProphecyEvent {
+  id              String       @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyId      String       @map("prophecy_id")
+  prophecyRunId   String?      @map("prophecy_run_id")
+  workspaceId     String       @map("workspace_id")
+  eventType       String       @map("event_type")
+  sourcePayload   Json?        @map("source_payload")
+  destinationRefs Json?        @map("destination_refs")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  prophecy        Prophecy     @relation(fields: [prophecyId], references: [id], onDelete: Cascade)
+  run             ProphecyRun? @relation(fields: [prophecyRunId], references: [id])
+  workspace       Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("prophecy_events")
+}
+
+model ProphecyRunStep {
+  id             String        @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyRunId  String        @map("prophecy_run_id")
+  prophecyStepId String?       @map("prophecy_step_id")
+  stepOrder      Int           @map("step_order")
+  stepName       String        @map("step_name")
+  status         String
+  startedAt      DateTime      @default(now()) @map("started_at")
+  completedAt    DateTime?     @map("completed_at")
+  durationMs     Decimal?      @map("duration_ms") @db.Decimal(10, 2)
+  inputData      Json?         @map("input_data")
+  outputData     Json?         @map("output_data")
+  errorMessage   String?       @map("error_message")
+  logs           Json?
+  run            ProphecyRun   @relation(fields: [prophecyRunId], references: [id], onDelete: Cascade)
+  step           ProphecyStep? @relation(fields: [prophecyStepId], references: [id])
+
+  @@map("prophecy_run_steps")
+}
+
+model ProphecyRun {
+  id                String            @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyId        String            @map("prophecy_id")
+  prophecyVersionId String?           @map("prophecy_version_id")
+  workspaceId       String            @map("workspace_id")
+  environmentId     String?           @map("environment_id")
+  createdByUserId   String?           @map("created_by_user_id")
+  triggerType       String            @map("trigger_type")
+  triggerMetadata   Json?             @map("trigger_metadata")
+  isTestRun         Boolean           @default(false) @map("is_test_run")
+  startedAt         DateTime          @default(now()) @map("started_at")
+  completedAt       DateTime?         @map("completed_at")
+  status            String
+  errorMessage      String?           @map("error_message")
+  metricsSnapshot   Json?             @map("metrics_snapshot")
+  aiSummaryText     String?           @map("ai_summary_text")
+  outputs           Json?
+  acknowledgedAt    DateTime?         @map("acknowledged_at") // When this alert was marked as read
+  events            ProphecyEvent[]
+  steps             ProphecyRunStep[]
+  createdBy         User?             @relation(fields: [createdByUserId], references: [id])
+  environment       Environment?      @relation(fields: [environmentId], references: [id])
+  prophecy          Prophecy          @relation(fields: [prophecyId], references: [id], onDelete: Cascade)
+  version           ProphecyVersion?  @relation(fields: [prophecyVersionId], references: [id])
+  workspace         Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([startedAt])
+  @@index([workspaceId, startedAt])
+  @@index([prophecyId, startedAt])
+  @@index([status])
+  @@map("prophecy_runs")
+}
+
+model ProphecyTrigger {
+  id              String      @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyId      String      @map("prophecy_id")
+  workspaceId     String      @map("workspace_id")
+  environmentId   String      @map("environment_id")
+  triggerType     String      @map("trigger_type")
+  name            String?
+  isEnabled       Boolean     @default(true) @map("is_enabled")
+  cronExpression  String?     @map("cron_expression")
+  timezone        String?     @default("UTC")
+  intervalMinutes Int?        @map("interval_minutes")
+  webhookPath     String?     @unique @map("webhook_path")
+  webhookSecret   String?     @map("webhook_secret")
+  authType        String?     @map("auth_type")
+  eventSource     String?     @map("event_source")
+  eventTypes      String[]    @map("event_types")
+  apiPath         String?     @unique @map("api_path")
+  apiKeyRequired  Boolean     @default(true) @map("api_key_required")
+  responseMode    String?     @map("response_mode")
+  lastTriggeredAt DateTime?   @map("last_triggered_at")
+  triggerCount    Int         @default(0) @map("trigger_count")
+  createdAt       DateTime    @default(now()) @map("created_at")
+  updatedAt       DateTime    @updatedAt @map("updated_at")
+  environment     Environment @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  prophecy        Prophecy    @relation(fields: [prophecyId], references: [id], onDelete: Cascade)
+  workspace       Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([prophecyId, environmentId, triggerType], map: "prophecy_triggers_prophecy_id_environment_id_trigger_type_key")
+  @@map("prophecy_triggers")
+}
+
+model ProphecyType {
+  id                 String     @id @default(dbgenerated("gen_random_uuid()"))
+  key                String     @unique
+  name               String
+  category           String?
+  schema             Json?
+  supportedLanguages Json?      @map("supported_languages")
+  isPublic           Boolean    @default(false) @map("is_public")
+  createdAt          DateTime   @default(now()) @map("created_at")
+  prophecies         Prophecy[]
+
+  @@map("prophecy_types")
+}
+
+model ProphecyVersionDeployment {
+  id                String          @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyVersionId String          @map("prophecy_version_id")
+  prophecyId        String          @map("prophecy_id")
+  environmentId     String          @map("environment_id")
+  status            String          @default("active")
+  deployedByUserId  String          @map("deployed_by_user_id")
+  deployedAt        DateTime        @default(now()) @map("deployed_at")
+  supersededAt      DateTime?       @map("superseded_at")
+  deployedBy        User            @relation(fields: [deployedByUserId], references: [id])
+  environment       Environment     @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  prophecy          Prophecy        @relation(fields: [prophecyId], references: [id], onDelete: Cascade)
+  version           ProphecyVersion @relation(fields: [prophecyVersionId], references: [id], onDelete: Cascade)
+
+  @@index([prophecyId, environmentId, status], map: "prophecy_version_deployments_prophecy_id_environment_id_sta_idx")
+  @@map("prophecy_version_deployments")
+}
+
+model ProphecyVersion {
+  id                 String                      @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyId         String                      @map("prophecy_id")
+  version            String
+  major              Int
+  minor              Int
+  patch              Int
+  status             String                      @default("draft")
+  workflowDefinition Json                        @map("workflow_definition")
+  createdByUserId    String                      @map("created_by_user_id")
+  createdAt          DateTime                    @default(now()) @map("created_at")
+  testedAt           DateTime?                   @map("tested_at")
+  edits              ProphecyEdit[]
+  runs               ProphecyRun[]
+  deployments        ProphecyVersionDeployment[]
+  createdBy          User                        @relation(fields: [createdByUserId], references: [id])
+  prophecy           Prophecy                    @relation(fields: [prophecyId], references: [id], onDelete: Cascade)
+  steps              ProphecyStep[]
+
+  @@unique([prophecyId, version], map: "prophecy_versions_prophecy_id_version_key")
+  @@map("prophecy_versions")
+}
+
+model Tip {
+  id              String    @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId     String    @map("workspace_id")
+  userId          String?   @map("user_id")
+  stripePaymentId String    @unique @map("stripe_payment_id")
+  amountCents     Int       @map("amount_cents")
+  currency        String    @default("usd")
+  message         String?
+  createdAt       DateTime  @default(now()) @map("created_at")
+  user            User?     @relation(fields: [userId], references: [id])
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("tips")
+}
+
+model User {
+  id                    String    @id @default(dbgenerated("gen_random_uuid()"))
+  email                 String    @unique
+  username              String?   @unique // @username handle, lowercase alphanumeric + underscores
+  passwordHash          String?   @map("password_hash")
+  emailVerified         Boolean   @default(false) @map("email_verified")
+  googleId              String?   @unique @map("google_id")
+  githubId              String?   @unique @map("github_id")
+  profilePictureUrl     String?   @map("profile_picture_url")
+  isOnboarded           Boolean   @default(false) @map("is_onboarded")
+  onboardingSkipped     Boolean   @default(false) @map("onboarding_skipped")
+  onboardingCompletedAt DateTime? @map("onboarding_completed_at")
+  agentContext          String?   @map("agent_context")
+  isTestAccount         Boolean   @default(false) @map("is_test_account")
+  lastSeededAt          DateTime? @map("last_seeded_at")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  isSystemAdmin         Boolean   @default(false) @map("is_system_admin")
+  isSystemUser          Boolean   @default(false) @map("is_system_user") // True for system accounts like "The Prophet"
+  deletedAt             DateTime? @map("deleted_at")
+
+  // Geographic preferences
+  country  String? // ISO country code (e.g., "US", "UK")
+  timezone String? // User's timezone
+
+  // Profile fields for social features
+  profileSlug               String? @unique @map("profile_slug") // URL slug (auto-generated from username)
+  displayName               String? @map("display_name")
+  bio                       String?
+  profileVisibility         String  @default("hidden") @map("profile_visibility") // hidden, private, unlisted, public
+  defaultProphecyVisibility String  @default("private") @map("default_prophecy_visibility") // private, unlisted, public
+  showFollowers             Boolean @default(true) @map("show_followers")
+  showFollowing             Boolean @default(true) @map("show_following")
+  allowTagging              Boolean @default(true) @map("allow_tagging")
+  showActivityStatus        Boolean @default(false) @map("show_activity_status")
+  profileShareToken         String? @unique @map("profile_share_token") // for private profile links
+  followersCount            Int     @default(0) @map("followers_count")
+  followingCount            Int     @default(0) @map("following_count")
+  publicProphecyCount       Int     @default(0) @map("public_prophecy_count")
+
+  // Relations
+  conversations        AIConversation[]
+  setupSessions        IntegrationSetupSession[]
+  onboardingSessions   OnboardingSession[]
+  orgMemberships       OrgMembership[]
+  propheciesCreated    Prophecy[]
+  apiKeysCreated       ProphecyApiKey[]
+  prophecyEdits        ProphecyEdit[]
+  prophecyRuns         ProphecyRun[]
+  deployments          ProphecyVersionDeployment[]
+  versions             ProphecyVersion[]
+  tips                 Tip[]
+  workspaceMemberships WorkspaceMembership[]
+  passwordResetTokens  PasswordResetToken[]
+  mobileRefreshTokens  MobileRefreshToken[]
+  mobileDeviceTokens   MobileDeviceToken[]
+  bugsCreated          Bug[]                       @relation("BugCreator")
+  invitationsSent      WorkspaceInvitation[]       @relation("InvitationsSent")
+  prophecyShares       ProphecyShare[]
+  pinnedTemplates      UserPinnedTemplate[]
+  notifications        Notification[]
+  templatesCreated     DynamicTemplate[]
+
+  // Follow relations
+  followers UserFollow[] @relation("Followers")
+  following UserFollow[] @relation("Following")
+
+  // DM relations
+  encryptionKey  UserEncryptionKey?
+  dmParticipants DMParticipant[]
+  dmMessagesSent DMMessage[]
+  activityEvents ActivityFeedEvent[]
+
+  // Messaging preferences: "anyone", "following_only", "none"
+  messagePreference String @default("anyone") @map("message_preference")
+
+  // Template refresh tracking
+  templateRefreshCount   Int       @default(0) @map("template_refresh_count")
+  lastTemplateRefresh    DateTime? @map("last_template_refresh")
+  templateRefreshResetAt DateTime? @map("template_refresh_reset_at") // When monthly count resets
+
+  // Subscription/tier (overrides workspace billing plan)
+  // Waitlist users get "pro" tier as early adopter perk
+  subscriptionTier String? @map("subscription_tier") // free, starter, pro, business, enterprise
+  isWaitlistUser   Boolean @default(false) @map("is_waitlist_user") // Was approved via waitlist
+
+  // Blocking relations
+  blockedUsers   UserBlock[] @relation("BlockedBy")
+  blockedByUsers UserBlock[] @relation("BlockedUser")
+
+  // Reports
+  reportsCreated  UserReport[] @relation("ReportCreator")
+  reportsReceived UserReport[] @relation("ReportedUser")
+
+  @@map("users")
+}
+
+// User following system for social features
+model UserFollow {
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
+  followerId  String   @map("follower_id")
+  followingId String   @map("following_id")
+  status      String   @default("approved") // pending, approved, blocked
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  follower  User @relation("Following", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("Followers", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+  @@index([followerId])
+  @@index([followingId])
+  @@map("user_follows")
+}
+
+// Mobile push notification device tokens
+model MobileDeviceToken {
+  id        String   @id @default(dbgenerated("gen_random_uuid()"))
+  userId    String   @map("user_id")
+  token     String   @unique
+  platform  String   @default("ios") // ios, android
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("mobile_device_tokens")
+}
+
+// Shared prophecy links for viral loop
+model ProphecyShare {
+  id              String    @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyId      String    @map("prophecy_id")
+  sharedByUserId  String    @map("shared_by_user_id")
+  templateId      String?   @map("template_id") // If from pre-built template
+  shareUrl        String    @unique @map("share_url")
+  activationCount Int       @default(0) @map("activation_count")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  expiresAt       DateTime? @map("expires_at")
+  prophecy        Prophecy  @relation(fields: [prophecyId], references: [id], onDelete: Cascade)
+  sharedBy        User      @relation(fields: [sharedByUserId], references: [id], onDelete: Cascade)
+
+  @@index([shareUrl])
+  @@index([prophecyId])
+  @@map("prophecy_shares")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()"))
+  userId    String    @map("user_id")
+  token     String    @unique
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId, expiresAt])
+  @@map("password_reset_tokens")
+}
+
+// Workspace invitation for users who don't have accounts yet
+model WorkspaceInvitation {
+  id              String    @id @default(dbgenerated("gen_random_uuid()"))
+  email           String
+  token           String    @unique
+  workspaceId     String    @map("workspace_id")
+  role            String    @default("member") // admin, member, viewer
+  invitedByUserId String    @map("invited_by_user_id")
+  expiresAt       DateTime  @map("expires_at")
+  acceptedAt      DateTime? @map("accepted_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invitedBy User      @relation("InvitationsSent", fields: [invitedByUserId], references: [id], onDelete: Cascade)
+
+  @@unique([email, workspaceId])
+  @@index([token])
+  @@index([email])
+  @@map("workspace_invitations")
+}
+
+// Mobile app refresh tokens for JWT authentication
+model MobileRefreshToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()"))
+  userId    String    @map("user_id")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  userAgent String?   @map("user_agent") // Device info
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@map("mobile_refresh_tokens")
+}
+
+model Bug {
+  id              String    @id @default(dbgenerated("gen_random_uuid()"))
+  title           String
+  description     String    @db.Text
+  status          String    @default("open") @map("status") // open, fixed, reopened, wontfix
+  autoFix         Boolean   @default(false) @map("auto_fix")
+  priority        String    @default("medium") @map("priority") // low, medium, high, critical
+  fixNotes        String?   @map("fix_notes") @db.Text
+  fixAttempts     Int       @default(0) @map("fix_attempts")
+  lastFixAttempt  DateTime? @map("last_fix_attempt")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  fixedAt         DateTime? @map("fixed_at")
+  createdByUserId String?   @map("created_by_user_id")
+  createdBy       User?     @relation("BugCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([autoFix])
+  @@index([createdAt])
+  @@index([createdByUserId])
+  @@map("bugs")
+}
+
+model WaitlistEntry {
+  id          String     @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId String?    @map("workspace_id")
+  email       String     @unique
+  status      String     @default("pending")
+  notes       String?
+  approvedBy  String?    @map("approved_by")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  approvedAt  DateTime?  @map("approved_at")
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id])
+
+  @@map("waitlist_entries")
+}
+
+model WhitelistEntry {
+  id          String    @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId String    @map("workspace_id")
+  email       String    @unique
+  type        String
+  notes       String?
+  createdBy   String    @map("created_by")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("whitelist_entries")
+}
+
+model ProphecyStep {
+  id                String            @id @default(dbgenerated("gen_random_uuid()"))
+  prophecyId        String            @map("prophecy_id")
+  prophecyVersionId String?           @map("prophecy_version_id")
+  stepName          String            @map("step_name")
+  description       String?
+  stepOrder         Int               @map("step_order")
+  language          String            @default("javascript")
+  code              String
+  inputs            Json?
+  outputs           Json?
+  testInput         Json?             @map("test_input")
+  metadata          Json?
+  isEnabled         Boolean           @default(true) @map("is_enabled")
+  validationStatus  String            @default("untested") @map("validation_status")
+  parallelGroupId   String?           @map("parallel_group_id")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+  lastTestedAt      DateTime?         @map("last_tested_at")
+  runSteps          ProphecyRunStep[]
+  prophecy          Prophecy          @relation(fields: [prophecyId], references: [id], onDelete: Cascade)
+  version           ProphecyVersion?  @relation(fields: [prophecyVersionId], references: [id])
+
+  @@map("prophecy_steps")
+}
+
+model WorkspaceMembership {
+  id          String    @id @default(dbgenerated("gen_random_uuid()"))
+  workspaceId String    @map("workspace_id")
+  userId      String    @map("user_id")
+  role        String
+  createdAt   DateTime  @default(now()) @map("created_at")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId], map: "workspace_memberships_workspace_id_user_id_key")
+  @@map("workspace_memberships")
+}
+
+model Workspace {
+  id                       String                    @id @default(dbgenerated("gen_random_uuid()"))
+  organizationId           String?                   @map("organization_id")
+  name                     String
+  slug                     String
+  description              String?
+  billingPlan              String?                   @map("billing_plan")
+  isActive                 Boolean                   @default(true) @map("is_active")
+  createdAt                DateTime                  @default(now()) @map("created_at")
+  updatedAt                DateTime                  @updatedAt @map("updated_at")
+  conversations            AIConversation[]
+  destinationResources     DestinationResource[]
+  environments             Environment[]
+  externalEvents           ExternalEvent[]
+  integrationAccounts      IntegrationAccount[]
+  integrationCredentials   IntegrationCredential[]
+  integrationSetupSessions IntegrationSetupSession[]
+  pollingCursors           PollingCursor[]
+  prophecies               Prophecy[]
+  apiKeys                  ProphecyApiKey[]
+  prophecyEvents           ProphecyEvent[]
+  prophecyRuns             ProphecyRun[]
+  triggers                 ProphecyTrigger[]
+  tips                     Tip[]
+  waitlistEntries          WaitlistEntry[]
+  whitelistEntries         WhitelistEntry[]
+  memberships              WorkspaceMembership[]
+  invitations              WorkspaceInvitation[]
+  organization             Organization?             @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, slug], map: "workspaces_organization_id_slug_key")
+  @@map("workspaces")
+}
+
+// Dynamic template rotation system
+model DynamicTemplate {
+  id           String  @id @default(dbgenerated("gen_random_uuid()"))
+  templateId   String  @unique @map("template_id") // Matches PREBUILT_TEMPLATES id or generated id
+  name         String
+  description  String
+  category     String // social, money, entertainment, daily, petty
+  icon         String
+  sfSymbol     String  @map("sf_symbol")
+  viralAngle   String? @map("viral_angle")
+  promptsJson  Json    @map("prompts_json") // Stored prompts config
+  workflowJson Json    @map("workflow_json") // Stored workflow config
+
+  // Geographic targeting
+  country     String? // ISO country code (e.g., "US", "UK") or null for worldwide
+  region      String? // Optional region within country
+  isWorldwide Boolean @default(true) @map("is_worldwide") // Available everywhere
+
+  // Rotation tracking
+  isActive      Boolean   @default(true) @map("is_active")
+  isBuiltIn     Boolean   @default(false) @map("is_built_in") // True for original PREBUILT_TEMPLATES
+  activatedAt   DateTime? @map("activated_at")
+  deactivatedAt DateTime? @map("deactivated_at")
+  rotationCount Int       @default(0) @map("rotation_count") // Times this template has been rotated in/out
+
+  // AI generation tracking
+  generatedByAi    Boolean   @default(false) @map("generated_by_ai")
+  generatedAt      DateTime? @map("generated_at")
+  generationPrompt String?   @map("generation_prompt")
+
+  // Evaluation tracking
+  evaluationScore       Int?      @map("evaluation_score") // 0-100
+  evaluationPassed      Boolean?  @map("evaluation_passed")
+  evaluationAttempts    Int?      @map("evaluation_attempts")
+  evaluationBreakdown   Json?     @map("evaluation_breakdown") // { promptQuality, workflowFeasibility, etc. }
+  evaluationIssues      Json?     @map("evaluation_issues") // string[]
+  evaluationSuggestions Json?     @map("evaluation_suggestions") // string[]
+  evaluationMockOutput  Json?     @map("evaluation_mock_output") // { headline, preview, items }
+  evaluatedAt           DateTime? @map("evaluated_at")
+  evaluatedBy           String?   @map("evaluated_by") // user ID or "system"
+
+  // Metrics for popularity ranking
+  usageCount     Int @default(0) @map("usage_count")
+  shareCount     Int @default(0) @map("share_count")
+  executionCount Int @default(0) @map("execution_count") // Total prophecy executions from this template
+
+  // Rating aggregates (cached for performance)
+  ratingSum     Int   @default(0) @map("rating_sum")
+  ratingCount   Int   @default(0) @map("rating_count")
+  averageRating Float @default(0) @map("average_rating") // Cached: ratingSum / ratingCount
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Creator tracking
+  createdByUserId String? @map("created_by_user_id") // User ID of creator (null for legacy, "The Prophet" for system)
+
+  // Relations
+  createdBy User?                @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+  ratings   TemplateRating[]
+  pinnedBy  UserPinnedTemplate[]
+
+  @@index([isActive, category])
+  @@index([isActive, createdAt])
+  @@index([isActive, country])
+  @@index([isActive, executionCount])
+  @@index([isActive, averageRating])
+  @@map("dynamic_templates")
+}
+
+// User ratings for templates
+model TemplateRating {
+  id         String   @id @default(dbgenerated("gen_random_uuid()"))
+  templateId String   @map("template_id")
+  userId     String   @map("user_id")
+  rating     Float // 1-5 stars with half-star increments (1, 1.5, 2, 2.5, etc.)
+  review     String? // Optional text review
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  template DynamicTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([templateId, userId]) // One rating per user per template
+  @@index([templateId])
+  @@index([userId])
+  @@map("template_ratings")
+}
+
+// User pinned templates - always shown regardless of rotation
+model UserPinnedTemplate {
+  id         String   @id @default(dbgenerated("gen_random_uuid()"))
+  userId     String   @map("user_id")
+  templateId String   @map("template_id")
+  pinnedAt   DateTime @default(now()) @map("pinned_at")
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  template DynamicTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, templateId]) // One pin per user per template
+  @@index([userId])
+  @@map("user_pinned_templates")
+}
+
+// =============================================
+// DIRECT MESSAGING with E2E Encryption
+// =============================================
+
+// User's public encryption keys for E2E DM
+model UserEncryptionKey {
+  id        String   @id @default(dbgenerated("gen_random_uuid()"))
+  userId    String   @unique @map("user_id")
+  publicKey String   @map("public_key") // Base64 encoded public key
+  keyType   String   @default("curve25519") @map("key_type") // curve25519 for X25519
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_encryption_keys")
+}
+
+// DM Conversation between users
+model DMConversation {
+  id            String    @id @default(dbgenerated("gen_random_uuid()"))
+  isGroup       Boolean   @default(false) @map("is_group")
+  title         String? // For group chats
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  lastMessageAt DateTime? @map("last_message_at")
+
+  participants DMParticipant[]
+  messages     DMMessage[]
+
+  @@index([lastMessageAt])
+  @@map("dm_conversations")
+}
+
+// Participants in a DM conversation
+model DMParticipant {
+  id             String    @id @default(dbgenerated("gen_random_uuid()"))
+  conversationId String    @map("conversation_id")
+  userId         String    @map("user_id")
+  joinedAt       DateTime  @default(now()) @map("joined_at")
+  lastReadAt     DateTime? @map("last_read_at")
+  isAdmin        Boolean   @default(false) @map("is_admin")
+  isMuted        Boolean   @default(false) @map("is_muted")
+
+  conversation DMConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+  @@index([userId])
+  @@map("dm_participants")
+}
+
+// E2E encrypted messages
+model DMMessage {
+  id             String @id @default(dbgenerated("gen_random_uuid()"))
+  conversationId String @map("conversation_id")
+  senderId       String @map("sender_id")
+
+  // E2E encrypted content - each recipient gets their own encrypted copy
+  encryptedContent Json @map("encrypted_content") // { recipientUserId: encryptedBase64, ... }
+
+  // Message type
+  messageType String @default("text") @map("message_type") // text, prophecy_share, image, etc.
+
+  // For prophecy shares (unencrypted metadata for rich preview)
+  prophecyShareId   String? @map("prophecy_share_id")
+  prophecyShareData Json?   @map("prophecy_share_data") // { prophecyId, name, description, icon }
+
+  // Status
+  isDeleted Boolean   @default(false) @map("is_deleted")
+  deletedAt DateTime? @map("deleted_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  conversation DMConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User           @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+  @@map("dm_messages")
+}
+
+// =============================================
+// ACTIVITY FEED for Following
+// =============================================
+
+// User blocking for DMs
+model UserBlock {
+  id        String   @id @default(dbgenerated("gen_random_uuid()"))
+  blockerId String   @map("blocker_id") // User who blocked
+  blockedId String   @map("blocked_id") // User who was blocked
+  reason    String? // Optional reason
+  createdAt DateTime @default(now()) @map("created_at")
+
+  blocker User @relation("BlockedBy", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("BlockedUser", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+  @@index([blockerId])
+  @@index([blockedId])
+  @@map("user_blocks")
+}
+
+// User reports for moderation
+model UserReport {
+  id             String  @id @default(dbgenerated("gen_random_uuid()"))
+  reporterId     String  @map("reporter_id")
+  reportedUserId String  @map("reported_user_id")
+  reason         String // harassment, spam, inappropriate, other
+  details        String? // Optional details from reporter
+  messageId      String? @map("message_id") // Optional: specific message being reported
+
+  // AI evaluation fields
+  status        String    @default("pending") // pending, reviewed, actioned, dismissed
+  aiEvaluation  Json?     @map("ai_evaluation") // { severity, recommendation, reasoning }
+  aiEvaluatedAt DateTime? @map("ai_evaluated_at")
+
+  // Actions taken
+  actionTaken   String?   @map("action_taken") // warning, temp_block, permanent_block, none
+  actionTakenAt DateTime? @map("action_taken_at")
+  actionTakenBy String?   @map("action_taken_by") // "ai" or admin user ID
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  reporter     User @relation("ReportCreator", fields: [reporterId], references: [id], onDelete: Cascade)
+  reportedUser User @relation("ReportedUser", fields: [reportedUserId], references: [id], onDelete: Cascade)
+
+  @@index([reportedUserId, status])
+  @@index([status, createdAt])
+  @@map("user_reports")
+}
+
+// Activity events for the feed (prophecy created/updated/deleted by followed users)
+model ActivityFeedEvent {
+  id           String   @id @default(dbgenerated("gen_random_uuid()"))
+  userId       String   @map("user_id") // The user who performed the action
+  eventType    String   @map("event_type") // prophecy_created, prophecy_updated, prophecy_deleted, prophecy_shared
+  prophecyId   String?  @map("prophecy_id")
+  prophecyName String?  @map("prophecy_name")
+  prophecyIcon String?  @map("prophecy_icon")
+  metadata     Json? // Additional event data
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("activity_feed_events")
+}
+
+// System-wide settings for admin control
+model SystemSetting {
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
+  key         String   @unique
+  value       Json
+  description String?
+  updatedBy   String?  @map("updated_by") // Admin user ID
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}
+
+// Background job queue for async operations
+model BackgroundJob {
+  id           String    @id @default(dbgenerated("gen_random_uuid()"))
+  type         String // e.g., "rotate_templates", "seed_templates", "evaluate_reports"
+  status       String    @default("pending") // pending, running, completed, failed
+  triggeredBy  String    @map("triggered_by") // User ID who triggered
+  input        Json? // Input parameters
+  output       Json? // Result/output data
+  error        String? // Error message if failed
+  progress     Int       @default(0) // 0-100 progress percentage
+  progressText String?   @map("progress_text") // Human-readable progress
+  startedAt    DateTime? @map("started_at")
+  completedAt  DateTime? @map("completed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@index([status])
+  @@index([type, status])
+  @@index([triggeredBy])
+  @@map("background_jobs")
+}
+
+// Log of template rotation events
+model TemplateRotationLog {
+  id              String   @id @default(dbgenerated("gen_random_uuid()"))
+  triggeredBy     String   @map("triggered_by") // "cron" or admin user ID
+  rotatedOut      String[] @map("rotated_out") // Template IDs deactivated
+  rotatedIn       String[] @map("rotated_in") // Template IDs activated
+  generated       String[] // Newly AI-generated template IDs
+  rotationPercent Int      @map("rotation_percent")
+  totalActive     Int      @map("total_active")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("template_rotation_logs")
+}
